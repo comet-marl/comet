@@ -1,0 +1,68 @@
+env:
+  dt: 0.1
+  max_steps: 500
+  asset_position: [0.0, 0.0, 0.0]
+  asset_radius: 50.0
+
+  n_red_drones: 8
+  n_red_missiles: 4
+  red_drone_speed: [18.0, 25.0]
+  red_missile_speed: [28.0, 35.0]
+  red_spawn_radius: 1500.0
+  red_spawn_z: [100.0, 300.0]
+  red_drone_comm_range: 120.0
+  red_drone_evasion: 5.0
+
+  n_blue: 4
+  blue_speed_min: 12.0
+  blue_speed_max: 35.0
+  blue_heading_max: 0.5
+  blue_gamma_max: 0.3
+  blue_spawn_radius: 100.0
+  blue_spawn_z: [50.0, 150.0]
+  blue_detect_range: 600.0
+  blue_comm_range: 400.0
+  blue_aware_range: 2000.0
+  blue_ammo: 4
+
+  intercept_radius: 60.0
+  kill_prob: 0.7
+
+  pos_scale: 1500.0
+  vel_scale: 40.0
+
+reward:
+  w1_safe: 50.0
+  w2_high_kill: 10.0
+  w3_low_kill: 2.0
+  w4_blue_loss: 8.0
+  w5_cost: 4.0
+  w6_topology: 5.0
+
+gat:
+  in_dim: 9
+  hidden_dim: 32
+  out_dim: 16
+  heads: 4
+  num_layers: 2
+  dropout: 0.1
+
+maddpg:
+  lr_actor: 0.0001
+  lr_critic: 0.001
+  gamma: 0.95
+  tau: 0.01
+  batch_size: 64
+  buffer_size: 200000
+  ou_theta: 0.15
+  ou_sigma: 0.2
+  noise_decay: 0.9995
+  noise_min: 0.05
+
+train:
+  episodes: 2000
+  warmup_steps: 5000
+  log_interval: 20
+  save_interval: 100
+  checkpoint_dir: checkpoints
+  seed: 0
